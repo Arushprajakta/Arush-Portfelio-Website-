@@ -15,35 +15,44 @@
 @theme {
   --font-display: "Bricolage Grotesque", sans-serif;
   --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Brand accents */
-  --color-coral: #FF6B4A;
-  --color-marigold: #FFB800;
-  --color-sage: #1F7A63;
-  --color-cobalt: light-dark(#2D5BFF, #8CA6FF);
+  /* Refined editorial accents */
+  --color-coral: #E85535;
+  --color-coral-bright: #FF6B4A;
+  --color-marigold: #E5A000;
+  --color-sage: #145C49;
+  --color-sage-deep: #10372D;
+  --color-cobalt: light-dark(#244AD4, #90ACFF);
 
-  /* Adaptive editorial palette */
-  --color-cream: light-dark(#FAF6F0, #13110F);
-  --color-surface: light-dark(#FFFFFF, #1D1A17);
-  --color-chip: light-dark(#FFFFFF, #2A2622);
-  --color-ink: light-dark(#1A1A1A, #F4EFE8);
-  --color-softink: light-dark(#4A4A4A, #C4BBB0);
-  --color-hairline: light-dark(rgba(26, 26, 26, 0.08), rgba(244, 239, 232, 0.12));
+  /* Adaptive premium paper / obsidian palette */
+  --color-cream: light-dark(#F8F4ED, #0E0D0B);
+  --color-surface: light-dark(#FFFFFF, #171512);
+  --color-surface-elevated: light-dark(#FFFEFC, #1E1B17);
+  --color-chip: light-dark(#F3EEE5, #25211D);
+  --color-ink: light-dark(#161412, #F5F0E8);
+  --color-softink: light-dark(#565047, #B7AEA2);
+  --color-muted: light-dark(#7E766B, #8E8579);
+  --color-hairline: light-dark(rgba(22, 20, 18, 0.09), rgba(245, 240, 232, 0.1));
+  --color-hairline-strong: light-dark(rgba(22, 20, 18, 0.16), rgba(245, 240, 232, 0.18));
 
-  --color-peach: light-dark(#FFEBE4, #33201B);
-  --color-peach-soft: light-dark(rgba(255, 235, 228, 0.72), rgba(51, 32, 27, 0.92));
-  --color-mint: light-dark(#E0F2EC, #152B24);
-  --color-mint-soft: light-dark(rgba(224, 242, 236, 0.72), rgba(21, 43, 36, 0.92));
-  --color-lilac: light-dark(#EAE4FA, #241E38);
-  --color-lilac-soft: light-dark(rgba(234, 228, 250, 0.72), rgba(36, 30, 56, 0.92));
-  --color-marigold-card: light-dark(#FFD452, #3A2E0E);
-  --color-contact-panel: light-dark(#1A1A1A, #1B1815);
-  --color-contact-text: #FAF6F0;
+  /* Restrained tinted washes (instead of flat pastel slabs) */
+  --color-peach: light-dark(#FBF0EA, #241915);
+  --color-peach-soft: light-dark(#F7EAE3, #291C17);
+  --color-mint: light-dark(#ECF5F1, #12231E);
+  --color-mint-soft: light-dark(#E5F1EC, #152822);
+  --color-lilac: light-dark(#F2EEFA, #1C172B);
+  --color-lilac-soft: light-dark(#ECE7F7, #201A31);
+  --color-marigold-card: light-dark(#FBF2D6, #27200E);
+
+  --color-contact-panel: light-dark(#141210, #141210);
+  --color-contact-text: #F6F1E9;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -52,11 +61,11 @@
     font-family: "Plus Jakarta Sans", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   ::selection {
-    background-color: #FF6B4A;
+    background-color: #E85535;
     color: #FFFFFF;
   }
 
@@ -65,13 +74,87 @@
   }
 }
 
-.card-hover {
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+/* Signature ambient glow surfaces */
+.hero-canvas {
+  background-color: var(--color-peach);
+  background-image:
+    radial-gradient(circle at 92% 8%, light-dark(rgba(229, 160, 0, 0.24), rgba(229, 160, 0, 0.16)), transparent 42%),
+    radial-gradient(circle at 8% 92%, light-dark(rgba(232, 85, 53, 0.16), rgba(232, 85, 53, 0.2)), transparent 46%),
+    radial-gradient(circle at 55% 45%, light-dark(rgba(255, 255, 255, 0.55), rgba(20, 92, 73, 0.12)), transparent 60%);
+  box-shadow:
+    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.07)),
+    0 24px 60px -30px light-dark(rgba(232, 85, 53, 0.18), rgba(0, 0, 0, 0.65));
 }
 
-.card-hover:hover {
+.profile-obsidian {
+  background-color: #11362C;
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(229, 160, 0, 0.22), transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(255, 107, 74, 0.18), transparent 48%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 55px -26px rgba(16, 55, 45, 0.6);
+}
+
+.contact-obsidian {
+  background-color: #13110F;
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(232, 85, 53, 0.22), transparent 44%),
+    radial-gradient(circle at 92% 88%, rgba(20, 92, 73, 0.28), transparent 46%),
+    radial-gradient(circle at 52% 0%, rgba(229, 160, 0, 0.12), transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(36, 74, 212, 0.16), transparent 42%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 30px 70px -30px rgba(0, 0, 0, 0.6);
+}
+
+/* Precision elevated card */
+.premium-card {
+  box-shadow:
+    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.04)),
+    0 1px 2px light-dark(rgba(22, 20, 18, 0.04), rgba(0, 0, 0, 0.3));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.premium-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 36px -12px light-dark(rgba(26, 26, 26, 0.14), rgba(0, 0, 0, 0.45));
+  border-color: var(--color-hairline-strong);
+  box-shadow:
+    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.06)),
+    0 22px 44px -18px light-dark(rgba(22, 20, 18, 0.14), rgba(0, 0, 0, 0.65));
+}
+
+/* Subtle reading progress line in sticky header */
+.scroll-progress-track {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #145C49, #E5A000, #E85535);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress-bar {
+    animation: growProgress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes growProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 /* Native scrollspy navigation highlight */
@@ -81,15 +164,30 @@ nav.scrollspy-nav {
 
 nav.scrollspy-nav a {
   position: relative;
-  padding-block: 0.25rem;
-  border-bottom: 2px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  padding-block: 0.35rem;
+  transition: color 0.2s ease;
+}
+
+nav.scrollspy-nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #E85535;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 nav.scrollspy-nav a:is(:target-current, .target-current) {
   color: var(--color-ink);
-  border-bottom-color: #FF6B4A;
   font-weight: 700;
+}
+
+nav.scrollspy-nav a:is(:target-current, .target-current)::after {
+  transform: scaleX(1);
 }
 
 /* Mobile quick-jump active chip */
@@ -99,7 +197,7 @@ nav.mobile-scrollspy a:is(:target-current, .target-current) {
   border-color: var(--color-ink);
 }
 
-/* Theme toggle icon visibility driven by CSS without relying exclusively on JS */
+/* Theme toggle icon visibility driven by CSS */
 .theme-icon-sun,
 .theme-icon-moon {
   display: inline-flex;
@@ -128,9 +226,9 @@ nav.mobile-scrollspy a:is(:target-current, .target-current) {
 /* Scroll-reveal animation (compositor-only, respects reduced motion) */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
@@ -144,6 +242,9 @@ nav.mobile-scrollspy a:is(:target-current, .target-current) {
     transform: none;
     transition: none;
   }
+  .scroll-progress-bar {
+    display: none;
+  }
 }
 
 /* Native <dialog> modal with backdrop scroll containment */
@@ -151,7 +252,7 @@ dialog.project-dialog {
   border: none;
   padding: 0;
   background: transparent;
-  max-width: 38rem;
+  max-width: 40rem;
   width: calc(100% - 2rem);
   margin: auto;
 }
@@ -161,14 +262,25 @@ dialog.project-dialog:modal {
 }
 
 dialog.project-dialog::backdrop {
-  background: rgba(15, 13, 12, 0.62);
-  backdrop-filter: blur(6px);
+  background: rgba(12, 11, 10, 0.68);
+  backdrop-filter: blur(8px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
 dialog.project-dialog[open] {
-  animation: fadeIn 0.28s ease forwards;
+  animation: modalIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* Native <details>/<summary> accordion */
@@ -183,11 +295,20 @@ summary.exp-summary::-webkit-details-marker {
 
 details.exp-card .toggle-icon {
   display: inline-flex;
-  transition: transform 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+details.exp-card[open] {
+  border-color: var(--color-hairline-strong);
+  box-shadow: 0 20px 44px -22px light-dark(rgba(22, 20, 18, 0.14), rgba(0, 0, 0, 0.65));
 }
 
 details.exp-card[open] .toggle-icon {
   transform: rotate(45deg);
+  background-color: var(--color-ink);
+  color: var(--color-cream);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -195,12 +316,38 @@ details.exp-card[open] .toggle-icon {
     interpolate-size: allow-keywords;
     overflow: clip;
     contain: layout;
-    transition: block-size 0.25s ease-in-out, content-visibility 0.25s ease-in-out allow-discrete;
+    transition: block-size 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 0.28s cubic-bezier(0.22, 1, 0.36, 1) allow-discrete;
   }
 
   details.exp-card:not([open])::details-content {
     block-size: 0;
   }
+}
+
+/* Soft ambient tints for category panels & card headers (clean, no grid lines) */
+.motif-industrial {
+  background-image: radial-gradient(
+    circle at 90% 10%,
+    light-dark(rgba(20, 92, 73, 0.12), rgba(74, 222, 128, 0.12)),
+    transparent 60%
+  );
+}
+
+.motif-embedded {
+  background-image: radial-gradient(
+    circle at 90% 10%,
+    light-dark(rgba(232, 85, 53, 0.14), rgba(255, 107, 74, 0.14)),
+    transparent 60%
+  );
+}
+
+.motif-academic {
+  background-image: radial-gradient(
+    circle at 90% 10%,
+    light-dark(rgba(36, 74, 212, 0.12), rgba(144, 172, 255, 0.14)),
+    transparent 60%
+  );
 }
 
 .visually-hidden {
@@ -218,7 +365,7 @@ details.exp-card[open] .toggle-icon {
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -227,5 +374,5 @@ details.exp-card[open] .toggle-icon {
 }
 
 .animate-in {
-  animation: fadeIn 0.35s ease forwards;
+  animation: fadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
