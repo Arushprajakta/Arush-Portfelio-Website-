@@ -1,6 +1,5 @@
-import { AfterViewInit, Component, OnDestroy, inject } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy } from '@angular/core';
 import { CONTACT_INFO } from '../../data/portfolio.data';
-import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-header',
@@ -43,28 +42,6 @@ import { ThemeService } from '../../services/theme.service';
         </nav>
 
         <div class="flex items-center gap-2">
-          <button
-            type="button"
-            (click)="theme.toggle()"
-            class="w-9 h-9 rounded-full bg-surface border border-hairline text-ink flex items-center justify-center hover:border-hairline-strong transition cursor-pointer shrink-0"
-            aria-label="Toggle color theme"
-          >
-            <span class="theme-icon-moon" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
-            </span>
-            <span class="theme-icon-sun" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-              </svg>
-            </span>
-            <span class="visually-hidden">
-              Switch to {{ theme.activeScheme() === 'dark' ? 'light' : 'dark' }} mode
-            </span>
-          </button>
-
           <a
             [href]="contact.primaryPhoneHref"
             class="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-surface border border-hairline text-ink text-xs font-semibold hover:border-sage hover:text-sage transition"
@@ -109,7 +86,6 @@ import { ThemeService } from '../../services/theme.service';
 })
 export class HeaderComponent implements AfterViewInit, OnDestroy {
   protected readonly contact = CONTACT_INFO;
-  protected readonly theme = inject(ThemeService);
 
   protected readonly navItems = [
     { href: '#about', label: 'Profile' },

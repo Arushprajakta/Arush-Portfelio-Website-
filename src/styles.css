@@ -1,14 +1,6 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light dark;
-}
-
-:root:has(> head > meta[name="color-scheme"][content="dark"]) {
-  color-scheme: dark;
-}
-
-:root:has(> head > meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
 }
 
@@ -23,29 +15,29 @@
   --color-marigold: #E5A000;
   --color-sage: #145C49;
   --color-sage-deep: #10372D;
-  --color-cobalt: light-dark(#244AD4, #90ACFF);
+  --color-cobalt: #244AD4;
 
-  /* Adaptive premium paper / obsidian palette */
-  --color-cream: light-dark(#F8F4ED, #0E0D0B);
-  --color-surface: light-dark(#FFFFFF, #171512);
-  --color-surface-elevated: light-dark(#FFFEFC, #1E1B17);
-  --color-chip: light-dark(#F3EEE5, #25211D);
-  --color-ink: light-dark(#161412, #F5F0E8);
-  --color-softink: light-dark(#565047, #B7AEA2);
-  --color-muted: light-dark(#7E766B, #8E8579);
-  --color-hairline: light-dark(rgba(22, 20, 18, 0.09), rgba(245, 240, 232, 0.1));
-  --color-hairline-strong: light-dark(rgba(22, 20, 18, 0.16), rgba(245, 240, 232, 0.18));
+  /* Light editorial palette */
+  --color-cream: #F8F4ED;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #FFFEFC;
+  --color-chip: #F3EEE5;
+  --color-ink: #161412;
+  --color-softink: #565047;
+  --color-muted: #7E766B;
+  --color-hairline: rgba(22, 20, 18, 0.09);
+  --color-hairline-strong: rgba(22, 20, 18, 0.16);
 
-  /* Restrained tinted washes (instead of flat pastel slabs) */
-  --color-peach: light-dark(#FBF0EA, #241915);
-  --color-peach-soft: light-dark(#F7EAE3, #291C17);
-  --color-mint: light-dark(#ECF5F1, #12231E);
-  --color-mint-soft: light-dark(#E5F1EC, #152822);
-  --color-lilac: light-dark(#F2EEFA, #1C172B);
-  --color-lilac-soft: light-dark(#ECE7F7, #201A31);
-  --color-marigold-card: light-dark(#FBF2D6, #27200E);
+  /* Soft editorial tinted surfaces */
+  --color-peach: #FBF0EA;
+  --color-peach-soft: #F7EAE3;
+  --color-mint: #ECF5F1;
+  --color-mint-soft: #E5F1EC;
+  --color-lilac: #F2EEFA;
+  --color-lilac-soft: #ECE7F7;
+  --color-marigold-card: #FBF2D6;
 
-  --color-contact-panel: light-dark(#141210, #141210);
+  --color-contact-panel: #141210;
   --color-contact-text: #F6F1E9;
 }
 
@@ -61,7 +53,6 @@
     font-family: "Plus Jakarta Sans", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   ::selection {
@@ -74,16 +65,16 @@
   }
 }
 
-/* Signature ambient glow surfaces */
+/* Signature ambient glow surfaces (clean, no grid lines) */
 .hero-canvas {
   background-color: var(--color-peach);
   background-image:
-    radial-gradient(circle at 92% 8%, light-dark(rgba(229, 160, 0, 0.24), rgba(229, 160, 0, 0.16)), transparent 42%),
-    radial-gradient(circle at 8% 92%, light-dark(rgba(232, 85, 53, 0.16), rgba(232, 85, 53, 0.2)), transparent 46%),
-    radial-gradient(circle at 55% 45%, light-dark(rgba(255, 255, 255, 0.55), rgba(20, 92, 73, 0.12)), transparent 60%);
+    radial-gradient(circle at 92% 8%, rgba(229, 160, 0, 0.24), transparent 42%),
+    radial-gradient(circle at 8% 92%, rgba(232, 85, 53, 0.16), transparent 46%),
+    radial-gradient(circle at 55% 45%, rgba(255, 255, 255, 0.55), transparent 60%);
   box-shadow:
-    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.07)),
-    0 24px 60px -30px light-dark(rgba(232, 85, 53, 0.18), rgba(0, 0, 0, 0.65));
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 24px 60px -30px rgba(232, 85, 53, 0.18);
 }
 
 .profile-obsidian {
@@ -111,8 +102,8 @@
 /* Precision elevated card */
 .premium-card {
   box-shadow:
-    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.04)),
-    0 1px 2px light-dark(rgba(22, 20, 18, 0.04), rgba(0, 0, 0, 0.3));
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 2px rgba(22, 20, 18, 0.04);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.25s ease;
@@ -122,8 +113,8 @@
   transform: translateY(-4px);
   border-color: var(--color-hairline-strong);
   box-shadow:
-    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.06)),
-    0 22px 44px -18px light-dark(rgba(22, 20, 18, 0.14), rgba(0, 0, 0, 0.65));
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 22px 44px -18px rgba(22, 20, 18, 0.14);
 }
 
 /* Subtle reading progress line in sticky header */
@@ -197,32 +188,6 @@ nav.mobile-scrollspy a:is(:target-current, .target-current) {
   border-color: var(--color-ink);
 }
 
-/* Theme toggle icon visibility driven by CSS */
-.theme-icon-sun,
-.theme-icon-moon {
-  display: inline-flex;
-}
-
-.theme-icon-sun {
-  display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-moon {
-    display: none;
-  }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-sun {
-    display: inline-flex;
-  }
-}
-
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-moon {
-  display: none;
-}
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun {
-  display: inline-flex;
-}
-
 /* Scroll-reveal animation (compositor-only, respects reduced motion) */
 .reveal {
   opacity: 0;
@@ -262,7 +227,7 @@ dialog.project-dialog:modal {
 }
 
 dialog.project-dialog::backdrop {
-  background: rgba(12, 11, 10, 0.68);
+  background: rgba(12, 11, 10, 0.62);
   backdrop-filter: blur(8px);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -302,7 +267,7 @@ details.exp-card .toggle-icon {
 
 details.exp-card[open] {
   border-color: var(--color-hairline-strong);
-  box-shadow: 0 20px 44px -22px light-dark(rgba(22, 20, 18, 0.14), rgba(0, 0, 0, 0.65));
+  box-shadow: 0 20px 44px -22px rgba(22, 20, 18, 0.14);
 }
 
 details.exp-card[open] .toggle-icon {
@@ -327,27 +292,15 @@ details.exp-card[open] .toggle-icon {
 
 /* Soft ambient tints for category panels & card headers (clean, no grid lines) */
 .motif-industrial {
-  background-image: radial-gradient(
-    circle at 90% 10%,
-    light-dark(rgba(20, 92, 73, 0.12), rgba(74, 222, 128, 0.12)),
-    transparent 60%
-  );
+  background-image: radial-gradient(circle at 90% 10%, rgba(20, 92, 73, 0.12), transparent 60%);
 }
 
 .motif-embedded {
-  background-image: radial-gradient(
-    circle at 90% 10%,
-    light-dark(rgba(232, 85, 53, 0.14), rgba(255, 107, 74, 0.14)),
-    transparent 60%
-  );
+  background-image: radial-gradient(circle at 90% 10%, rgba(232, 85, 53, 0.14), transparent 60%);
 }
 
 .motif-academic {
-  background-image: radial-gradient(
-    circle at 90% 10%,
-    light-dark(rgba(36, 74, 212, 0.12), rgba(144, 172, 255, 0.14)),
-    transparent 60%
-  );
+  background-image: radial-gradient(circle at 90% 10%, rgba(36, 74, 212, 0.12), transparent 60%);
 }
 
 .visually-hidden {
