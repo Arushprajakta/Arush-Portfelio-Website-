@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+
+  --color-cream: #FAF6F0;
+  --color-coral: #FF6B4A;
+  --color-marigold: #FFB800;
+  --color-sage: #1F7A63;
+  --color-cobalt: #2D5BFF;
+  --color-ink: #1A1A1A;
+  --color-softink: #4A4A4A;
+  --color-lilac: #EAE4FA;
+  --color-mint: #E0F2EC;
+  --color-peach: #FFEBE4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FAF6F0;
+    color: #1A1A1A;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #FF6B4A;
+    color: #FFFFFF;
+  }
+}
+
+.card-hover {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -12px rgba(26, 26, 26, 0.12);
+}
+
+/* Native <dialog> modal with backdrop scroll containment */
+dialog.project-dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 34rem;
+  width: calc(100% - 2rem);
+  margin: auto;
+}
+
+dialog.project-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.project-dialog::backdrop {
+  background: rgba(26, 26, 26, 0.55);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.project-dialog[open] {
+  animation: fadeIn 0.28s ease forwards;
+}
+
+/* Native <details>/<summary> accordion */
+summary.exp-summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+summary.exp-summary::-webkit-details-marker {
+  display: none;
+}
+
+details.exp-card .toggle-icon {
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+details.exp-card[open] .toggle-icon {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.exp-card::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+    transition: block-size 0.25s ease-in-out, content-visibility 0.25s ease-in-out allow-discrete;
+  }
+
+  details.exp-card:not([open])::details-content {
+    block-size: 0;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeIn 0.35s ease forwards;
+}
