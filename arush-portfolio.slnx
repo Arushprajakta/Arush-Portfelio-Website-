@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="arush-portfolio.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>

@@ -16,7 +16,7 @@ import { ProjectItem } from '../../models/portfolio.model';
     <dialog
       #dialogEl
       class="project-dialog"
-      attr.closedby="any"
+      closedby="any"
       aria-labelledby="modal-title"
       (close)="onNativeClose()"
     >
