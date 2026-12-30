@@ -1,4 +1,4 @@
-import { Component, inject, output, signal } from '@angular/core';
+import { Component, effect, inject, input, output, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CONTACT_INFO, SOCIAL_LINKS } from '../../data/portfolio.data';
 
@@ -11,10 +11,10 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
     <section
       id="contact"
       tabindex="-1"
-      class="contact-obsidian text-contact-text rounded-[2.25rem] p-8 sm:p-12 border border-white/10"
+      class="contact-obsidian text-contact-text rounded-[1.75rem] sm:rounded-[2.25rem] p-5 sm:p-8 lg:p-12 border border-white/10"
     >
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <div class="lg:col-span-5 space-y-6">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div class="lg:col-span-5 space-y-6 min-w-0">
           <div>
             <span class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-marigold">
               07 / Connect
@@ -103,7 +103,7 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
               (click)="copyEmail()"
               class="w-full text-left flex items-center justify-between p-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 transition cursor-pointer group"
             >
-              <div class="flex items-center gap-3.5 min-w-0">
+              <div class="flex items-center gap-3 min-w-0">
                 <span class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-[#FFB09D] shrink-0" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -114,7 +114,7 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
                   <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-white/55">
                     Direct Email
                   </p>
-                  <p class="font-semibold text-sm text-white truncate">{{ contact.email }}</p>
+                  <p class="font-semibold text-xs sm:text-sm text-white break-all">{{ contact.email }}</p>
                 </div>
               </div>
               <span class="font-mono text-[11px] font-semibold text-white/70 group-hover:text-coral-bright transition shrink-0 ml-2">
@@ -152,7 +152,7 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
           aria-labelledby="inquiry-heading"
           novalidate
           (ngSubmit)="onSubmit()"
-          class="lg:col-span-7 bg-surface text-ink rounded-3xl p-6 sm:p-8 space-y-5 border border-hairline-strong shadow-2xl"
+          class="lg:col-span-7 bg-surface text-ink rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5 border border-hairline-strong shadow-2xl min-w-0"
         >
           <input type="hidden" name="form-name" value="contact" />
 
@@ -352,6 +352,7 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
   `,
 })
 export class ContactComponent {
+  readonly prefill = input<{ subject: string; message: string; nonce: number } | null>(null);
   readonly toastRequested = output<string>();
 
   private readonly fb = inject(FormBuilder);
@@ -359,6 +360,19 @@ export class ContactComponent {
   protected readonly socialLinks = SOCIAL_LINKS;
   protected readonly submitState = signal<SubmitState>('idle');
   protected readonly submittedOnce = signal(false);
+
+  constructor() {
+    effect(() => {
+      const data = this.prefill();
+      if (!data) return;
+      this.form.patchValue({
+        subject: data.subject,
+        message: data.message,
+      });
+      this.submitState.set('idle');
+      setTimeout(() => document.getElementById('senderName')?.focus(), 350);
+    });
+  }
 
   protected readonly whatsappHref = `https://wa.me/${this.contact.whatsappNumber}?text=${encodeURIComponent(
     'Hello Arush, I would like to discuss an inquiry with you.'

@@ -65,4 +65,53 @@ describe('App', () => {
       'Embedded Hardware & PCB'
     );
   });
+
+  it('should filter projects by live search query and reset cleanly', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const searchInput = compiled.querySelector<HTMLInputElement>(
+      '#projects input[type="search"]'
+    );
+    expect(searchInput).toBeTruthy();
+    if (!searchInput) return;
+
+    searchInput.value = 'STM32';
+    searchInput.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(compiled.querySelectorAll('#projects .grid button').length).toBe(1);
+
+    searchInput.value = 'zzznomatch';
+    searchInput.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(compiled.textContent).toContain('No matching projects found');
+
+    const resetBtn = Array.from(compiled.querySelectorAll<HTMLButtonElement>('#projects button')).find(
+      (b) => b.textContent?.includes('Reset filters')
+    );
+    resetBtn?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelectorAll('#projects .grid button').length).toBe(6);
+  });
+
+  it('should expand and collapse all experience cards', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const toggleBtn = Array.from(
+      compiled.querySelectorAll<HTMLButtonElement>('#experience button')
+    ).find((b) => b.textContent?.includes('Expand all'));
+    expect(toggleBtn).toBeTruthy();
+
+    toggleBtn?.click();
+    fixture.detectChanges();
+    const details = Array.from(compiled.querySelectorAll<HTMLDetailsElement>('#experience details'));
+    expect(details.every((d) => d.open)).toBe(true);
+
+    toggleBtn?.click();
+    fixture.detectChanges();
+    expect(details.every((d) => !d.open)).toBe(true);
+  });
 });

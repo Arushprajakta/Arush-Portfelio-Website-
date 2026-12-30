@@ -1,20 +1,20 @@
-import { AfterViewInit, Component, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, output } from '@angular/core';
 import { CONTACT_INFO } from '../../data/portfolio.data';
 
 @Component({
   selector: 'app-header',
   template: `
     <header
-      class="sticky top-0 z-40 bg-cream/85 backdrop-blur-xl border-b border-hairline"
+      class="sticky top-0 z-40 bg-cream/88 backdrop-blur-xl border-b border-hairline pt-[env(safe-area-inset-top)]"
     >
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="max-w-6xl 2xl:max-w-7xl mx-auto safe-px h-16 flex items-center justify-between gap-2 sm:gap-4">
         <a
           href="#top"
-          class="group flex items-center gap-2.5 text-ink shrink-0"
+          class="group flex items-center gap-2 sm:gap-2.5 text-ink shrink-0 min-w-0"
           aria-label="Arush Nyayadhish home"
         >
           <span
-            class="w-8 h-8 rounded-xl bg-sage-deep text-[#F6F1E9] font-display font-extrabold text-sm flex items-center justify-center relative shadow-sm ring-1 ring-white/10 transition group-hover:scale-105"
+            class="w-8 h-8 rounded-xl bg-sage-deep text-[#F6F1E9] font-display font-extrabold text-sm flex items-center justify-center relative shadow-sm ring-1 ring-white/10 transition group-hover:scale-105 shrink-0"
           >
             A
             <span
@@ -22,9 +22,9 @@ import { CONTACT_INFO } from '../../data/portfolio.data';
               aria-hidden="true"
             ></span>
           </span>
-          <span class="flex flex-col leading-none">
-            <span class="font-display font-bold text-base tracking-tight text-ink">
-              Arush Nyayadhish
+          <span class="flex flex-col leading-none min-w-0">
+            <span class="font-display font-bold text-[15px] sm:text-base tracking-tight text-ink truncate">
+              Arush<span class="hidden min-[400px]:inline"> Nyayadhish</span>
             </span>
             <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-muted hidden sm:block mt-0.5">
               VLSI · Embedded
@@ -41,7 +41,23 @@ import { CONTACT_INFO } from '../../data/portfolio.data';
           }
         </nav>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            (click)="searchRequested.emit()"
+            aria-label="Open quick search (Ctrl+K)"
+            class="inline-flex items-center gap-2 h-9 px-2.5 sm:px-3 rounded-full bg-surface border border-hairline text-softink text-xs font-medium hover:border-hairline-strong hover:text-ink transition cursor-pointer"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <span class="hidden xl:inline">Search</span>
+            <kbd class="hidden xl:inline-flex px-1.5 py-0.5 rounded bg-chip border border-hairline font-mono text-[10px] text-muted">
+              Ctrl K
+            </kbd>
+          </button>
+
           <a
             [href]="contact.primaryPhoneHref"
             class="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-surface border border-hairline text-ink text-xs font-semibold hover:border-sage hover:text-sage transition"
@@ -54,7 +70,7 @@ import { CONTACT_INFO } from '../../data/portfolio.data';
 
           <a
             href="#contact"
-            class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-ink text-cream text-xs font-semibold hover:bg-coral hover:text-white transition"
+            class="inline-flex items-center gap-1.5 h-9 px-3.5 sm:px-4 rounded-full bg-ink text-cream text-xs font-semibold hover:bg-coral hover:text-white transition whitespace-nowrap"
           >
             <span>Let's Talk</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -66,7 +82,7 @@ import { CONTACT_INFO } from '../../data/portfolio.data';
 
       <nav
         aria-label="Mobile navigation"
-        class="mobile-scrollspy lg:hidden flex items-center gap-1.5 overflow-x-auto px-4 pb-2.5 text-xs font-medium text-softink"
+        class="mobile-scrollspy no-scrollbar lg:hidden flex items-center gap-1.5 overflow-x-auto safe-px pb-2.5 text-xs font-medium text-softink"
       >
         @for (item of navItems; track item.href) {
           <a
@@ -85,6 +101,7 @@ import { CONTACT_INFO } from '../../data/portfolio.data';
   `,
 })
 export class HeaderComponent implements AfterViewInit, OnDestroy {
+  readonly searchRequested = output<void>();
   protected readonly contact = CONTACT_INFO;
 
   protected readonly navItems = [

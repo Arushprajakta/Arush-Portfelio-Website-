@@ -4,12 +4,13 @@ import { CONTACT_INFO } from '../../data/portfolio.data';
 @Component({
   selector: 'app-quick-bar',
   template: `
-    <!-- Floating Mobile Quick-Contact Bar -->
+    <!-- Floating Mobile Quick-Contact Bar (respects iOS/Android safe-area insets) -->
     <div
-      class="md:hidden fixed bottom-4 inset-x-4 z-30 flex items-center justify-center pointer-events-none"
+      class="md:hidden fixed inset-x-0 z-30 flex items-center justify-center pointer-events-none safe-px"
+      style="bottom: calc(0.875rem + env(safe-area-inset-bottom));"
     >
       <div
-        class="pointer-events-auto flex items-center gap-2 px-2.5 py-2 rounded-full bg-surface/92 backdrop-blur-xl border border-hairline-strong shadow-2xl"
+        class="pointer-events-auto flex items-center gap-1.5 sm:gap-2 px-2.5 py-2 rounded-full bg-surface/95 backdrop-blur-xl border border-hairline-strong shadow-2xl max-w-full"
       >
         <a
           [href]="contact.primaryPhoneHref"

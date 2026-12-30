@@ -1,27 +1,25 @@
-<app-header />
+<app-header (searchRequested)="openPalette()" />
 
-<main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-28 md:pb-24 space-y-24">
+<main id="top" class="max-w-6xl 2xl:max-w-7xl mx-auto safe-px pt-5 sm:pt-10 pb-28 md:pb-24 space-y-16 sm:space-y-24">
   <!-- Flagship Editorial Hero -->
-  <section class="grid lg:grid-cols-12 gap-6 items-stretch">
+  <section class="grid lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
     <div
-      class="lg:col-span-7 hero-canvas rounded-[2rem] p-8 sm:p-12 flex flex-col justify-between border border-hairline"
+      class="lg:col-span-7 hero-canvas rounded-[1.75rem] sm:rounded-[2rem] p-6 sm:p-10 lg:p-12 flex flex-col justify-between border border-hairline min-w-0"
     >
       <div>
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-6 sm:mb-7">
           <span
             class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mint border border-hairline text-[11px] font-semibold tracking-wide text-sage"
           >
-            <span class="w-1.5 h-1.5 rounded-full bg-sage animate-pulse" aria-hidden="true"></span>
-            Open to Engineering Roles &amp; Collaboration
+            <span class="w-1.5 h-1.5 rounded-full bg-sage animate-pulse shrink-0" aria-hidden="true"></span>
+            Open to Roles &amp; Collaboration
           </span>
           <span class="font-mono text-[11px] tracking-[0.14em] uppercase text-muted">
             Ed. {{ currentYear }} · Pune, IN
           </span>
         </div>
 
-        <h1
-          class="font-display font-extrabold text-[2.45rem] sm:text-5xl lg:text-[3.55rem] leading-[1.03] tracking-[-0.03em] text-ink"
-        >
+        <h1 class="hero-title font-display font-extrabold text-ink">
           Engineering reliable
           <span class="text-coral">embedded</span> &amp;
           <span class="text-sage">industrial</span> systems.
@@ -45,6 +43,24 @@
             </svg>
             <span>{{ contact.primaryPhoneDisplay }}</span>
           </a>
+
+          <button
+            type="button"
+            (click)="copyPhone()"
+            [attr.aria-label]="phoneCopied() ? 'Phone number copied' : 'Copy phone number'"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface text-ink border border-hairline hover:border-sage hover:text-sage transition cursor-pointer"
+          >
+            @if (phoneCopied()) {
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="text-sage" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            } @else {
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+            }
+          </button>
 
           <a
             [href]="heroWhatsappHref"
@@ -135,7 +151,10 @@
         </div>
 
         <div class="pt-5 border-t border-white/12 flex flex-wrap items-center justify-between gap-3">
-          <span class="font-mono text-[11px] text-white/65">{{ contact.location }}</span>
+          <div class="flex flex-col">
+            <span class="font-mono text-[11px] text-white/75">{{ contact.location }}</span>
+            <span class="font-mono text-[10px] text-[#9FE0CA] mt-0.5">{{ localTime() }}</span>
+          </div>
 
           @if (socialLinks.length > 0) {
             <div class="flex flex-wrap gap-2">
@@ -157,7 +176,7 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 min-[360px]:grid-cols-2 gap-4 sm:gap-5">
         <div class="bg-marigold-card rounded-3xl p-5 border border-hairline premium-card flex flex-col justify-between min-h-[118px] relative overflow-hidden">
           <span class="w-12 h-1 rounded-full bg-marigold mb-2" aria-hidden="true"></span>
           <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-softink">
@@ -186,10 +205,10 @@
   <section
     appReveal
     aria-label="Career snapshot"
-    class="bg-surface rounded-3xl border border-hairline grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 sm:divide-x divide-hairline overflow-hidden shadow-xs"
+    class="bg-hairline rounded-3xl border border-hairline grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden shadow-xs"
   >
     @for (metric of metrics; track metric.label; let idx = $index) {
-      <div class="p-6 sm:p-7 flex flex-col gap-1.5 relative">
+      <div class="bg-surface p-5 sm:p-7 flex flex-col gap-1.5 relative min-w-0">
         <span
           class="absolute inset-x-0 top-0 h-1"
           [class]="idx === 0 ? 'bg-marigold' : idx === 1 ? 'bg-cobalt' : idx === 2 ? 'bg-sage' : 'bg-coral'"
@@ -259,13 +278,13 @@
         <span class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-sage">
           02 / Focus Areas
         </span>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.025em] mt-1.5 text-ink">
+        <h2 class="section-title font-display font-bold mt-1.5 text-ink">
           Engineering Showcase
         </h2>
       </div>
 
       <div
-        class="inline-flex flex-wrap gap-1 p-1 rounded-full bg-surface border border-hairline"
+        class="flex flex-wrap gap-1 p-1 rounded-2xl sm:rounded-full bg-surface border border-hairline"
         role="tablist"
         aria-label="Engineering focus areas"
       >
@@ -347,11 +366,21 @@
         <span class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-coral">
           03 / Career Journey
         </span>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.025em] mt-1.5 text-ink">
+        <h2 class="section-title font-display font-bold mt-1.5 text-ink">
           Work Experience
         </h2>
       </div>
-      <p class="text-sm text-softink">Select any role to inspect deliverables.</p>
+      <div class="flex items-center gap-3">
+        <p class="text-sm text-softink hidden sm:block">Select any role to inspect deliverables.</p>
+        <button
+          type="button"
+          [attr.aria-expanded]="allExperiencesExpanded()"
+          (click)="toggleAllExperiences()"
+          class="px-3.5 py-1.5 rounded-full bg-surface border border-hairline text-xs font-semibold text-ink hover:border-ink transition cursor-pointer whitespace-nowrap"
+        >
+          {{ allExperiencesExpanded() ? 'Collapse all' : 'Expand all' }}
+        </button>
+      </div>
     </div>
 
     <div class="relative pl-6 sm:pl-9 space-y-4">
@@ -379,7 +408,8 @@
             [class]="
               idx === 0 ? 'bg-peach' : idx === 1 ? 'bg-mint' : idx === 2 ? 'bg-lilac' : idx === 3 ? 'bg-marigold-card' : 'bg-surface'
             "
-            [attr.open]="first ? '' : null"
+            [open]="openExperiences()[idx]"
+            (toggle)="onExperienceToggle(idx, $event)"
           >
             <summary class="exp-summary flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -427,35 +457,88 @@
         <span class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-cobalt">
           04 / Selected Work
         </span>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.025em] mt-1.5 text-ink">
+        <h2 class="section-title font-display font-bold mt-1.5 text-ink">
           Featured Projects &amp; Modules
         </h2>
       </div>
 
-      <div
-        class="inline-flex flex-wrap gap-1 p-1 rounded-full bg-surface border border-hairline"
-        role="group"
-        aria-label="Filter projects by category"
-      >
-        @for (filter of filters; track filter.id) {
-          <button
-            type="button"
-            [attr.aria-pressed]="activeFilter() === filter.id"
-            (click)="setFilter(filter.id)"
-            class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer"
-            [class]="
-              activeFilter() === filter.id
-                ? 'bg-ink text-cream shadow-xs'
-                : 'text-softink hover:text-ink'
-            "
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+        <div class="relative">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            aria-hidden="true"
           >
-            {{ filter.label }}
-          </button>
-        }
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            [value]="projectSearch()"
+            (input)="onProjectSearch($event)"
+            placeholder="Filter by tech (STM32, SCADA...)"
+            aria-label="Search projects"
+            class="w-full sm:w-56 h-9 pl-9 pr-3 rounded-full bg-surface border border-hairline text-base sm:text-xs text-ink placeholder:text-muted focus:outline-none focus:border-coral transition"
+          />
+        </div>
+
+        <div
+          class="flex flex-wrap gap-1 p-1 rounded-2xl sm:rounded-full bg-surface border border-hairline"
+          role="group"
+          aria-label="Filter projects by category"
+        >
+          @for (filter of filters; track filter.id) {
+            <button
+              type="button"
+              [attr.aria-pressed]="activeFilter() === filter.id"
+              (click)="setFilter(filter.id)"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer"
+              [class]="
+                activeFilter() === filter.id
+                  ? 'bg-ink text-cream shadow-xs'
+                  : 'text-softink hover:text-ink'
+              "
+            >
+              <span>{{ filter.label }}</span>
+              <span
+                class="font-mono text-[10px] px-1.5 py-0.5 rounded-full"
+                [class]="
+                  activeFilter() === filter.id
+                    ? 'bg-white/20 text-cream'
+                    : 'bg-chip text-muted'
+                "
+              >
+                {{ categoryCounts()[filter.id] }}
+              </span>
+            </button>
+          }
+        </div>
       </div>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    @if (filteredProjects().length === 0) {
+      <div class="bg-surface rounded-3xl border border-hairline p-10 text-center space-y-3">
+        <p class="font-display font-bold text-xl text-ink">No matching projects found</p>
+        <p class="text-sm text-softink">
+          Nothing matched <strong class="text-ink">"{{ projectSearch() }}"</strong> in this category.
+        </p>
+        <button
+          type="button"
+          (click)="resetProjectFilters()"
+          class="inline-flex items-center px-5 py-2 rounded-full bg-ink text-cream text-xs font-semibold hover:bg-coral transition cursor-pointer"
+        >
+          Reset filters
+        </button>
+      </div>
+    } @else {
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       @for (project of filteredProjects(); track project.title; let i = $index) {
         <button
           type="button"
@@ -519,7 +602,8 @@
           </div>
         </button>
       }
-    </div>
+      </div>
+    }
   </section>
 
   <!-- 05 / Technical Capabilities Matrix -->
@@ -528,7 +612,7 @@
       <span class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-coral">
         05 / Capabilities
       </span>
-      <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.025em] mt-1.5 text-ink">
+      <h2 class="section-title font-display font-bold mt-1.5 text-ink">
         Technical Stack &amp; Disciplines
       </h2>
     </div>
@@ -576,9 +660,14 @@
 
           <div class="flex flex-wrap gap-2">
             @for (item of group.items; track item) {
-              <span class="px-3 py-1.5 rounded-full bg-surface border border-hairline text-xs font-medium text-ink shadow-xs">
+              <button
+                type="button"
+                (click)="exploreBySkill(item)"
+                title="Find projects using {{ item }}"
+                class="px-3 py-1.5 rounded-full bg-surface border border-hairline text-xs font-medium text-ink shadow-xs hover:border-ink hover:bg-ink hover:text-cream transition cursor-pointer"
+              >
                 {{ item }}
-              </span>
+              </button>
             }
           </div>
         </div>
@@ -599,16 +688,16 @@
       </div>
       <div class="divide-y divide-hairline">
         @for (edu of education; track edu.degree) {
-          <div class="py-4 first:pt-0 last:pb-0 flex justify-between items-start gap-4">
-            <div>
+          <div class="py-4 first:pt-0 last:pb-0 flex flex-col min-[420px]:flex-row justify-between items-start gap-2.5 min-[420px]:gap-4">
+            <div class="min-w-0">
               <h3 class="font-semibold text-[15px] text-ink leading-snug">{{ edu.degree }}</h3>
               <p class="text-xs text-softink mt-1">{{ edu.institution }}</p>
             </div>
-            <div class="text-right shrink-0">
+            <div class="min-[420px]:text-right shrink-0 flex min-[420px]:flex-col items-center min-[420px]:items-end gap-2 min-[420px]:gap-0">
               <span class="inline-block px-2.5 py-0.5 rounded-full bg-mint border border-hairline font-mono text-[11px] font-semibold text-sage">
                 {{ edu.score }}
               </span>
-              <span class="block font-mono text-[11px] text-muted mt-1">{{ edu.period }}</span>
+              <span class="block font-mono text-[11px] text-muted min-[420px]:mt-1">{{ edu.period }}</span>
             </div>
           </div>
         }
@@ -644,12 +733,12 @@
   </section>
 
   <!-- 07 / Flagship Contact Panel -->
-  <app-contact (toastRequested)="showToast($event)" />
+  <app-contact [prefill]="inquiryPrefill()" (toastRequested)="showToast($event)" />
 </main>
 
 <footer class="border-t border-hairline bg-surface/60 backdrop-blur-xs">
   <div
-    class="max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-28 md:pb-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-softink"
+    class="max-w-6xl 2xl:max-w-7xl mx-auto safe-px pt-8 footer-safe-pb flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-softink text-center sm:text-left"
   >
     <p>
       © {{ currentYear }} <strong class="font-semibold text-ink">{{ contact.fullName }}</strong> ·
@@ -664,7 +753,22 @@
   </div>
 </footer>
 
-<app-project-modal [project]="selectedProject()" (closed)="closeProject()" />
+<app-project-modal
+  [project]="selectedProject()"
+  [currentIndex]="selectedProjectIndex()"
+  [totalCount]="filteredProjects().length"
+  (closed)="closeProject()"
+  (prevRequested)="stepProject(-1)"
+  (nextRequested)="stepProject(1)"
+  (inquireRequested)="inquireAboutProject($event)"
+/>
+<app-command-palette
+  [open]="paletteOpen()"
+  (closed)="closePalette()"
+  (projectSelected)="openProject($event)"
+  (copyEmailRequested)="copyEmail()"
+  (sectionRequested)="scrollToSection($event)"
+/>
 <app-quick-bar />
 
 @if (toastMessage(); as message) {

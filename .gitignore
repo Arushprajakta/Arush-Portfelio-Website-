@@ -16,6 +16,8 @@ yarn-error.log
 
 # Visual Studio
 .vs/
+obj/
+bin/
 *.suo
 *.user
 *.esproj.user
