@@ -1,15 +1,29 @@
-import { AfterViewInit, Directive, ElementRef, OnDestroy, inject } from '@angular/core';
+import {
+  AfterViewInit,
+  Directive,
+  ElementRef,
+  OnDestroy,
+  inject,
+  input,
+} from '@angular/core';
 
 @Directive({
   selector: '[appReveal]',
 })
 export class RevealDirective implements AfterViewInit, OnDestroy {
+  readonly revealDelay = input<number>(0);
+
   private readonly el = inject(ElementRef<HTMLElement>);
   private observer: IntersectionObserver | null = null;
 
   ngAfterViewInit(): void {
     const node = this.el.nativeElement;
     node.classList.add('reveal');
+
+    const delay = this.revealDelay();
+    if (delay > 0) {
+      node.style.setProperty('--reveal-delay', `${delay}ms`);
+    }
 
     const prefersReduced =
       typeof window !== 'undefined' &&
@@ -30,7 +44,7 @@ export class RevealDirective implements AfterViewInit, OnDestroy {
           }
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
     );
 
     this.observer.observe(node);
