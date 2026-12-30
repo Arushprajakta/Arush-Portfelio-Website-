@@ -523,17 +523,102 @@ details.exp-card[open] .toggle-icon {
   animation: fadeIn 340ms var(--ease-standard) forwards;
 }
 
+/* =====================================================================
+   Diagonal Wave-Glare Sweep (triggers ONLY on the hovered tile)
+   ===================================================================== */
+
+.wave-tile {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Keep all tile text & icons crisp above the glare layer (preserve absolute accent bars) */
+.wave-tile > :not(.tile-accent-bar) {
+  position: relative;
+  z-index: 2;
+}
+
+.wave-tile > .tile-accent-bar {
+  z-index: 3;
+}
+
+/* Sharp diagonal wave-glare ribbon sitting beneath text (zero fading) */
+.wave-tile::before {
+  content: "";
+  position: absolute;
+  inset: -20% -35%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.25) 44%,
+    rgba(255, 255, 255, 0.82) 50%,
+    rgba(255, 255, 255, 0.25) 56%,
+    transparent 66%
+  );
+  transform: translateX(-115%);
+}
+
+/* Darker tile variant (deep Forest Sage hero identity card) */
+.wave-tile-dark::before {
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.08) 44%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(255, 255, 255, 0.08) 56%,
+    transparent 66%
+  );
+}
+
+@keyframes tileGlareWave {
+  from {
+    transform: translateX(-115%);
+  }
+  to {
+    transform: translateX(115%);
+  }
+}
+
+@media (hover: hover) {
+  .wave-tile:hover::before,
+  .wave-tile:focus-visible::before {
+    animation: tileGlareWave 760ms var(--ease-standard) forwards;
+  }
+}
+
+/* Subtle tap ripple ring on click/press */
+@keyframes wavePulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 85, 53, 0.28);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(232, 85, 53, 0);
+  }
+}
+
+button.wave-tile:active {
+  animation: wavePulseRing 420ms ease-out;
+}
+
 /* Respect user reduced-motion preferences everywhere */
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .tile-enter,
   .hero-enter,
   .hero-enter-delay,
-  .animate-in {
+  .animate-in,
+  button.wave-tile:active {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
     transition: none !important;
+  }
+
+  .wave-tile::before {
+    display: none;
   }
 
   .scroll-progress-bar {
