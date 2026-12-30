@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arush Vijaykant Nyayadhish — VLSI & Embedded Systems Engineer</title>
+  <meta name="description" content="Portfolio of Arush Vijaykant Nyayadhish — M.Tech VLSI & Embedded Systems Engineer specializing in SCADA/PLC automation, PCB fabrication, hardware-software integration, and IoT systems." />
+  <meta property="og:title" content="Arush Vijaykant Nyayadhish — VLSI & Embedded Systems Engineer" />
+  <meta property="og:description" content="Building reliable embedded and industrial systems across SCADA, PLC automation, PCB fabrication, and IoT." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231F7A63'/%3E%3Ccircle cx='46' cy='18' r='7' fill='%23FF6B4A'/%3E%3Ctext x='30' y='44' font-family='Arial,sans-serif' font-weight='800' font-size='32' text-anchor='middle' fill='%23FAF6F0'%3EA%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +41,23 @@
     body { background-color: #FAF6F0; color: #1A1A1A; }
     .card-hover { transition: transform 0.25s cubic-bezier(.22,1,.36,1), box-shadow 0.25s ease; }
     .card-hover:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -12px rgba(26,26,26,0.12); }
-    .modal-backdrop { background: rgba(26,26,26,0.55); backdrop-filter: blur(6px); }
+    dialog.project-dialog { border: none; padding: 0; background: transparent; max-width: 34rem; width: calc(100% - 2rem); }
+    dialog.project-dialog:modal { overscroll-behavior: contain; }
+    dialog.project-dialog::backdrop {
+      background: rgba(26, 26, 26, 0.55);
+      backdrop-filter: blur(6px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    dialog.project-dialog[open] { animation: fadeIn 0.28s ease forwards; }
+    summary.exp-summary { list-style: none; cursor: pointer; }
+    summary.exp-summary::-webkit-details-marker { display: none; }
+    details.exp-card .toggle-icon { display: inline-flex; transition: transform 0.2s ease; }
+    details.exp-card[open] .toggle-icon { transform: rotate(45deg); }
+    @media (prefers-reduced-motion: no-preference) {
+      details.exp-card::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size 0.25s ease-in-out, content-visibility 0.25s ease-in-out allow-discrete; }
+      details.exp-card:not([open])::details-content { block-size: 0; }
+    }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .animate-in { animation: fadeIn 0.35s ease forwards; }
   </style>
@@ -66,6 +87,13 @@
         </a>
       </div>
     </div>
+    <nav aria-label="Mobile navigation" class="md:hidden flex items-center gap-2 overflow-x-auto px-4 pb-2.5 text-xs font-semibold text-softink">
+      <a href="#about" class="shrink-0 px-3 py-1 rounded-full bg-white border border-ink/10 hover:border-ink">About</a>
+      <a href="#experience" class="shrink-0 px-3 py-1 rounded-full bg-white border border-ink/10 hover:border-ink">Experience</a>
+      <a href="#projects" class="shrink-0 px-3 py-1 rounded-full bg-white border border-ink/10 hover:border-ink">Projects</a>
+      <a href="#skills" class="shrink-0 px-3 py-1 rounded-full bg-white border border-ink/10 hover:border-ink">Skills</a>
+      <a href="#credentials" class="shrink-0 px-3 py-1 rounded-full bg-white border border-ink/10 hover:border-ink">Credentials</a>
+    </nav>
   </header>
 
   <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-20 space-y-20">
@@ -176,11 +204,11 @@
           <span class="text-xs font-bold uppercase tracking-widest text-cobalt">03 / Portfolio Modules</span>
           <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-1">Selected Work &amp; Projects</h2>
         </div>
-        <div id="project-filters" class="flex flex-wrap gap-2">
-          <button data-filter="all" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-ink text-white transition">All</button>
-          <button data-filter="industrial" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-softink border border-ink/10 hover:border-ink transition">Industrial &amp; SCADA</button>
-          <button data-filter="embedded" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-softink border border-ink/10 hover:border-ink transition">Embedded &amp; Hardware</button>
-          <button data-filter="academic" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-softink border border-ink/10 hover:border-ink transition">Academic &amp; Research</button>
+        <div id="project-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-ink text-white transition">All</button>
+          <button type="button" data-filter="industrial" aria-pressed="false" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-softink border border-ink/10 hover:border-ink transition">Industrial &amp; SCADA</button>
+          <button type="button" data-filter="embedded" aria-pressed="false" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-softink border border-ink/10 hover:border-ink transition">Embedded &amp; Hardware</button>
+          <button type="button" data-filter="academic" aria-pressed="false" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-softink border border-ink/10 hover:border-ink transition">Academic &amp; Research</button>
         </div>
       </div>
 
@@ -382,22 +410,24 @@
   </footer>
 
   <!-- Project Detail Modal -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white rounded-[2rem] max-w-lg w-full p-7 sm:p-8 shadow-2xl animate-in relative">
-      <button id="close-modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream font-bold text-ink hover:bg-coral hover:text-white transition">✕</button>
+  <dialog id="project-modal" class="project-dialog" closedby="any" aria-labelledby="modal-title">
+    <div class="bg-white rounded-[2rem] w-full p-7 sm:p-8 shadow-2xl relative">
+      <form method="dialog">
+        <button id="close-modal" type="submit" aria-label="Close project details" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream font-bold text-ink hover:bg-coral hover:text-white transition">✕</button>
+      </form>
       <span id="modal-tag" class="inline-block px-3 py-1 rounded-full bg-peach text-coral text-xs font-bold uppercase tracking-wide mb-3"></span>
-      <h3 id="modal-title" class="font-display font-extrabold text-2xl text-ink"></h3>
+      <h2 id="modal-title" class="font-display font-extrabold text-2xl text-ink pr-8"></h2>
       <p id="modal-desc" class="mt-3 text-sm text-softink leading-relaxed"></p>
       <div id="modal-points" class="mt-4 space-y-2 text-sm text-ink"></div>
       <div class="mt-6 flex flex-wrap gap-2">
         <a href="tel:+917721959316" class="px-4 py-2 rounded-full bg-sage text-white text-xs font-bold">Call to Discuss</a>
-        <a href="https://wa.me/917721959316" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-[#25D366] text-ink text-xs font-bold">WhatsApp</a>
+        <a id="modal-whatsapp" href="https://wa.me/917721959316" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-[#25D366] text-ink text-xs font-bold">WhatsApp</a>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-ink text-white text-xs font-bold shadow-lg"></div>
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-ink text-white text-xs font-bold shadow-lg"></div>
 
   <script>
     const experiences = [
@@ -504,40 +534,37 @@
       {
         title: "IoT Traffic Signal & Vehicle E-Challan",
         tag: "Embedded & Hardware",
-        cat: "academic",
+        cat: "embedded",
         bg: "bg-white",
         short: "Smart city adaptive signal timing proof-of-concept and UAV-based traffic enforcement concept.",
         points: ["Real-time vehicle density monitoring", "Conceptualized automated UAV drone enforcement"]
       }
     ];
 
-    // Render Experience
+    // Render Experience using native <details>/<summary> for built-in keyboard & find-in-page support
     const expList = document.getElementById('experience-list');
     experiences.forEach((exp, idx) => {
-      const card = document.createElement('div');
-      card.className = `${exp.color} rounded-3xl p-6 border border-ink/5 cursor-pointer card-hover`;
+      const card = document.createElement('details');
+      card.className = `exp-card ${exp.color} rounded-3xl p-6 border border-ink/5 card-hover`;
+      if (idx === 0) card.open = true;
       card.innerHTML = `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <summary class="exp-summary flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h3 class="font-display font-bold text-xl text-ink">${exp.role}</h3>
-            <p class="text-sm font-semibold text-softink">${exp.company} · ${exp.location}</p>
+            <span class="block font-display font-bold text-xl text-ink">${exp.role}</span>
+            <span class="block text-sm font-semibold text-softink">${exp.company} · ${exp.location}</span>
           </div>
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-3 shrink-0">
             <span class="px-3 py-1 rounded-full bg-white text-xs font-bold text-ink">${exp.period}</span>
-            <span class="text-lg font-bold text-ink/60 toggle-icon">${idx === 0 ? '−' : '+'}</span>
+            <span class="text-xl font-bold text-ink/60 toggle-icon" aria-hidden="true">+</span>
           </div>
+        </summary>
+        <div class="exp-details mt-3">
+          <p class="text-sm text-softink">${exp.summary}</p>
+          <ul class="mt-4 space-y-2 text-sm text-ink list-disc pl-5">
+            ${exp.bullets.map(b => `<li>${b}</li>`).join('')}
+          </ul>
         </div>
-        <p class="text-sm text-softink mt-3">${exp.summary}</p>
-        <ul class="exp-details mt-4 space-y-2 text-sm text-ink list-disc pl-5 ${idx === 0 ? '' : 'hidden'}">
-          ${exp.bullets.map(b => `<li>${b}</li>`).join('')}
-        </ul>
       `;
-      card.addEventListener('click', () => {
-        const ul = card.querySelector('.exp-details');
-        const icon = card.querySelector('.toggle-icon');
-        ul.classList.toggle('hidden');
-        icon.textContent = ul.classList.contains('hidden') ? '+' : '−';
-      });
       expList.appendChild(card);
     });
 
@@ -566,42 +593,73 @@
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => {
+          b.setAttribute('aria-pressed', 'false');
           b.className = 'filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-softink border border-ink/10 hover:border-ink transition';
         });
+        btn.setAttribute('aria-pressed', 'true');
         btn.className = 'filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-ink text-white transition';
         renderProjects(btn.dataset.filter);
       });
     });
 
-    // Modal
+    // Native <dialog> Modal
     const modal = document.getElementById('project-modal');
     function openModal(p) {
       document.getElementById('modal-tag').textContent = p.tag;
       document.getElementById('modal-title').textContent = p.title;
       document.getElementById('modal-desc').textContent = p.short;
       document.getElementById('modal-points').innerHTML = p.points.map(pt => `<div class="flex items-start gap-2"><span class="text-sage font-bold">✓</span><span>${pt}</span></div>`).join('');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const waMsg = `Hello Arush, I'd like to discuss "${p.title}" from your portfolio.`;
+      document.getElementById('modal-whatsapp').href = `https://wa.me/917721959316?text=${encodeURIComponent(waMsg)}`;
+      modal.showModal();
     }
-    document.getElementById('close-modal').addEventListener('click', () => {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    });
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
-    });
+    // Light-dismiss fallback for browsers without closedby="any" (e.g., Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e) => {
+        const r = modal.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      modal.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+      modal.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e)) modal.close(); });
+    }
 
     // Toast
+    let toastTimer;
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 2600);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
     }
 
     function copyEmail() {
-      navigator.clipboard.writeText('mrarushnyayadhish@gmail.com');
-      showToast('Copied: mrarushnyayadhish@gmail.com');
+      const email = 'mrarushnyayadhish@gmail.com';
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(`Copied: ${email}`);
+        } catch {
+          showToast(`Email: ${email}`);
+        }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(
+          () => showToast(`Copied: ${email}`),
+          fallbackCopy
+        );
+      } else {
+        fallbackCopy();
+      }
     }
 
     // Mailto inquiry form -> mrarushnyayadhish@gmail.com
