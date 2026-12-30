@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Angular Dev Server",
+      "type": "npm",
+      "script": "start",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "angular-cli",
+        "pattern": { "regexp": "^(?!x)x$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Building...",
+          "endsPattern": "Local:.*http://localhost:4200"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Build Portfolio (Production)",
+      "type": "npm",
+      "script": "build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check Website Running Status",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$ProgressPreference='SilentlyContinue'; try { $r = Invoke-WebRequest -Uri 'http://localhost:4200' -UseBasicParsing -TimeoutSec 5; Write-Host \"STATUS: RUNNING (HTTP $($r.StatusCode))\" -ForegroundColor Green; Write-Host 'URL:    http://localhost:4200' } catch { Write-Host 'STATUS: NOT RUNNING on http://localhost:4200' -ForegroundColor Red; Write-Host 'Run task: Start Angular Dev Server (or npm start)' }"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Unit Tests",
+      "type": "npm",
+      "script": "test",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}
