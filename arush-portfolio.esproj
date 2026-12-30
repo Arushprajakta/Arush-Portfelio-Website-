@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.7882109">
   <PropertyGroup>
-    <StartupCommand>npm start</StartupCommand>
+    <StartupCommand>npm start -- --host 127.0.0.1 --port 4200</StartupCommand>
     <BuildCommand>npm run build</BuildCommand>
     <BuildOutputFolder>$(MSBuildProjectDirectory)\dist\arush-portfolio\browser\</BuildOutputFolder>
     <JavaScriptTestFramework>Vitest</JavaScriptTestFramework>

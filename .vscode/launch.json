@@ -5,9 +5,8 @@
       "type": "chrome",
       "request": "launch",
       "name": "Preview Angular Portfolio (Chrome)",
-      "url": "http://localhost:4200",
-      "webRoot": "${workspaceFolder}",
-      "preLaunchTask": "Start Angular Dev Server"
+      "url": "http://127.0.0.1:4200",
+      "webRoot": "${workspaceFolder}"
     }
   ]
 }
