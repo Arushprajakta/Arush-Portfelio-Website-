@@ -14,11 +14,13 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render the hero headline', async () => {
+  it('should render the hero headline and metrics strip', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Building Reliable');
+    expect(compiled.textContent).toContain('Featured Systems');
+    expect(compiled.textContent).toContain('Published Papers');
   });
 
   it('should filter projects accurately with 2 cards per category', async () => {
@@ -26,8 +28,7 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    const getProjectButtons = () =>
-      compiled.querySelectorAll('#projects .grid button');
+    const getProjectButtons = () => compiled.querySelectorAll('#projects .grid button');
 
     expect(getProjectButtons().length).toBe(6);
 
@@ -46,5 +47,22 @@ describe('App', () => {
     filterButtons.find((b) => b.textContent?.includes('Academic'))?.click();
     fixture.detectChanges();
     expect(getProjectButtons().length).toBe(2);
+  });
+
+  it('should switch capability showcase tabs', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const tabs = Array.from(
+      compiled.querySelectorAll<HTMLButtonElement>('#capabilities [role="tab"]')
+    );
+    expect(tabs.length).toBe(3);
+
+    tabs[1].click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('#capabilities [role="tabpanel"]')?.textContent).toContain(
+      'Embedded Hardware & PCB'
+    );
   });
 });

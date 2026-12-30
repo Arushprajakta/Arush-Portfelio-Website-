@@ -1,5 +1,26 @@
 export type ProjectCategory = 'all' | 'industrial' | 'embedded' | 'academic';
 
+export interface SocialLink {
+  id: 'github' | 'linkedin' | 'scholar' | 'paper';
+  label: string;
+  url: string;
+}
+
+export interface MetricItem {
+  value: string;
+  label: string;
+  sublabel: string;
+  accentClass: string;
+}
+
+export interface CapabilityHighlight {
+  id: Exclude<ProjectCategory, 'all'>;
+  label: string;
+  summary: string;
+  items: string[];
+  bgClass: string;
+}
+
 export interface ExperienceItem {
   role: string;
   company: string;
@@ -16,6 +37,10 @@ export interface ProjectItem {
   category: Exclude<ProjectCategory, 'all'>;
   bgClass: string;
   short: string;
+  year: string;
+  role: string;
+  domain: string;
+  techStack: string[];
   points: string[];
 }
 

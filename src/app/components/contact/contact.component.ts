@@ -1,6 +1,6 @@
 import { Component, inject, output, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CONTACT_INFO } from '../../data/portfolio.data';
+import { CONTACT_INFO, SOCIAL_LINKS } from '../../data/portfolio.data';
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -8,7 +8,11 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
   selector: 'app-contact',
   imports: [ReactiveFormsModule],
   template: `
-    <section id="contact" class="bg-ink text-cream rounded-[2.25rem] p-8 sm:p-12">
+    <section
+      id="contact"
+      tabindex="-1"
+      class="bg-contact-panel text-contact-text rounded-[2.25rem] p-8 sm:p-12 border border-hairline"
+    >
       <div class="grid lg:grid-cols-12 gap-10 items-start">
         <div class="lg:col-span-5 space-y-6">
           <div>
@@ -18,7 +22,7 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
             <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-2">
               Let's Build Something Dependable.
             </h2>
-            <p class="text-cream/75 text-sm mt-3 leading-relaxed">
+            <p class="text-contact-text/75 text-sm mt-3 leading-relaxed">
               Open to embedded systems engineering, industrial SCADA/PLC integration, hardware
               prototyping, and client inquiries. Tap any number on Android or iOS to place a direct
               voice call.
@@ -31,11 +35,11 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
               class="flex items-center justify-between p-4 rounded-2xl bg-white/10 hover:bg-sage transition group"
             >
               <div>
-                <p class="text-xs text-cream/70">Primary Mobile (Tap to Call)</p>
+                <p class="text-xs text-contact-text/70">Primary Mobile (Tap to Call)</p>
                 <p class="font-bold text-base">{{ contact.primaryPhoneDisplay }}</p>
               </div>
               <span
-                class="px-3 py-1 rounded-full bg-white text-ink text-xs font-bold group-hover:bg-marigold"
+                class="px-3 py-1 rounded-full bg-white text-[#1A1A1A] text-xs font-bold group-hover:bg-marigold"
               >
                 Call
               </span>
@@ -46,11 +50,11 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
               class="flex items-center justify-between p-4 rounded-2xl bg-white/10 hover:bg-sage transition group"
             >
               <div>
-                <p class="text-xs text-cream/70">Alternate Mobile (Tap to Call)</p>
+                <p class="text-xs text-contact-text/70">Alternate Mobile (Tap to Call)</p>
                 <p class="font-bold text-base">{{ contact.altPhoneDisplay }}</p>
               </div>
               <span
-                class="px-3 py-1 rounded-full bg-white text-ink text-xs font-bold group-hover:bg-marigold"
+                class="px-3 py-1 rounded-full bg-white text-[#1A1A1A] text-xs font-bold group-hover:bg-marigold"
               >
                 Call
               </span>
@@ -60,13 +64,15 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
               [href]="whatsappHref"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center justify-between p-4 rounded-2xl bg-[#25D366] text-ink hover:brightness-95 transition"
+              class="flex items-center justify-between p-4 rounded-2xl bg-[#25D366] text-[#111111] hover:brightness-95 transition"
             >
               <div>
-                <p class="text-xs font-semibold text-ink/80">Instant Messaging</p>
+                <p class="text-xs font-semibold text-[#111111]/80">Instant Messaging</p>
                 <p class="font-bold text-base">Connect on WhatsApp Chat</p>
               </div>
-              <span class="px-3 py-1 rounded-full bg-ink text-white text-xs font-bold">Chat</span>
+              <span class="px-3 py-1 rounded-full bg-[#111111] text-white text-xs font-bold">
+                Chat
+              </span>
             </a>
 
             <button
@@ -75,14 +81,35 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
               class="w-full text-left flex items-center justify-between p-4 rounded-2xl bg-white/10 hover:bg-coral transition cursor-pointer"
             >
               <div>
-                <p class="text-xs text-cream/70">Direct Email (Click to Copy)</p>
+                <p class="text-xs text-contact-text/70">Direct Email (Click to Copy)</p>
                 <p class="font-bold text-sm sm:text-base break-all">{{ contact.email }}</p>
               </div>
-              <span class="px-3 py-1 rounded-full bg-white text-ink text-xs font-bold shrink-0">
+              <span class="px-3 py-1 rounded-full bg-white text-[#1A1A1A] text-xs font-bold shrink-0">
                 Copy
               </span>
             </button>
           </div>
+
+          @if (socialLinks.length > 0) {
+            <div class="pt-2">
+              <p class="text-xs font-semibold uppercase tracking-widest text-contact-text/60 mb-2.5">
+                Profiles &amp; Links
+              </p>
+              <div class="flex flex-wrap gap-2">
+                @for (link of socialLinks; track link.id) {
+                  <a
+                    [href]="link.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-contact-text text-xs font-bold transition"
+                  >
+                    <span>{{ link.label }}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                }
+              </div>
+            </div>
+          }
         </div>
 
         <form
@@ -95,7 +122,7 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
           aria-labelledby="inquiry-heading"
           novalidate
           (ngSubmit)="onSubmit()"
-          class="lg:col-span-7 bg-white text-ink rounded-3xl p-6 sm:p-8 space-y-4"
+          class="lg:col-span-7 bg-surface text-ink rounded-3xl p-6 sm:p-8 space-y-4 border border-hairline"
         >
           <input type="hidden" name="form-name" value="contact" />
 
@@ -137,10 +164,10 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
                 placeholder="e.g., Rohan Kulkarni"
                 [attr.aria-invalid]="showError('name') ? 'true' : null"
                 [attr.aria-describedby]="showError('name') ? 'name-error' : null"
-                class="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-cream border border-ink/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral text-base sm:text-sm"
+                class="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-cream border border-hairline focus:outline-none focus-visible:ring-2 focus-visible:ring-coral text-base sm:text-sm text-ink"
               />
               @if (showError('name')) {
-                <p id="name-error" class="mt-1 text-xs font-semibold text-red-700">
+                <p id="name-error" class="mt-1 text-xs font-semibold text-coral">
                   Please enter your name (at least 2 characters).
                 </p>
               }
@@ -164,10 +191,10 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
                 placeholder="you@company.com"
                 [attr.aria-invalid]="showError('email') ? 'true' : null"
                 [attr.aria-describedby]="showError('email') ? 'email-error' : null"
-                class="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-cream border border-ink/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral text-base sm:text-sm"
+                class="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-cream border border-hairline focus:outline-none focus-visible:ring-2 focus-visible:ring-coral text-base sm:text-sm text-ink"
               />
               @if (showError('email')) {
-                <p id="email-error" class="mt-1 text-xs font-semibold text-red-700">
+                <p id="email-error" class="mt-1 text-xs font-semibold text-coral">
                   Please enter a valid email address.
                 </p>
               }
@@ -188,10 +215,10 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
               placeholder="e.g., Industrial SCADA / Embedded Project"
               [attr.aria-invalid]="showError('subject') ? 'true' : null"
               [attr.aria-describedby]="showError('subject') ? 'subject-error' : null"
-              class="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-cream border border-ink/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral text-base sm:text-sm"
+              class="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-cream border border-hairline focus:outline-none focus-visible:ring-2 focus-visible:ring-coral text-base sm:text-sm text-ink"
             />
             @if (showError('subject')) {
-              <p id="subject-error" class="mt-1 text-xs font-semibold text-red-700">
+              <p id="subject-error" class="mt-1 text-xs font-semibold text-coral">
                 Please enter a brief subject.
               </p>
             }
@@ -210,10 +237,10 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
               placeholder="Share your project requirements or inquiry details..."
               [attr.aria-invalid]="showError('message') ? 'true' : null"
               [attr.aria-describedby]="showError('message') ? 'message-error' : null"
-              class="w-full px-4 py-2.5 rounded-xl bg-cream border border-ink/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral text-base sm:text-sm"
+              class="w-full px-4 py-2.5 rounded-xl bg-cream border border-hairline focus:outline-none focus-visible:ring-2 focus-visible:ring-coral text-base sm:text-sm text-ink"
             ></textarea>
             @if (showError('message')) {
-              <p id="message-error" class="mt-1 text-xs font-semibold text-red-700">
+              <p id="message-error" class="mt-1 text-xs font-semibold text-coral">
                 Please share a short message (at least 10 characters).
               </p>
             }
@@ -223,7 +250,7 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
             <div
               role="status"
               aria-live="polite"
-              class="p-4 rounded-2xl bg-mint text-sage text-sm font-semibold"
+              class="p-4 rounded-2xl bg-mint text-ink text-sm font-semibold border border-hairline"
             >
               ✓ Thanks for reaching out! Your inquiry has been sent successfully.
             </div>
@@ -233,7 +260,7 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
             <div
               role="status"
               aria-live="polite"
-              class="p-4 rounded-2xl bg-peach text-ink text-xs font-medium space-y-2"
+              class="p-4 rounded-2xl bg-peach text-ink text-xs font-medium space-y-2 border border-hairline"
             >
               <p class="font-bold text-coral">
                 Direct form submission isn't active on this local preview yet.
@@ -245,7 +272,7 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
               <div class="flex flex-wrap gap-2 pt-1">
                 <a
                   [href]="mailtoFallbackHref()"
-                  class="px-3.5 py-1.5 rounded-full bg-ink text-white font-bold"
+                  class="px-3.5 py-1.5 rounded-full bg-ink text-cream font-bold"
                 >
                   Open Email Draft
                 </a>
@@ -253,7 +280,7 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
                   [href]="whatsappHref"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="px-3.5 py-1.5 rounded-full bg-[#25D366] text-ink font-bold"
+                  class="px-3.5 py-1.5 rounded-full bg-[#25D366] text-[#111111] font-bold"
                 >
                   Send via WhatsApp
                 </a>
@@ -265,7 +292,7 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
             <button
               type="submit"
               [disabled]="submitState() === 'submitting'"
-              class="min-h-[48px] px-6 py-3 rounded-full bg-coral text-white font-bold text-sm hover:bg-ink transition disabled:opacity-60 cursor-pointer"
+              class="min-h-[48px] px-6 py-3 rounded-full bg-coral text-white font-bold text-sm hover:opacity-90 transition disabled:opacity-60 cursor-pointer"
             >
               @if (submitState() === 'submitting') {
                 Sending...
@@ -277,7 +304,7 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
               [href]="whatsappHref"
               target="_blank"
               rel="noopener noreferrer"
-              class="min-h-[48px] inline-flex items-center px-5 py-3 rounded-full bg-mint text-sage font-bold text-sm hover:bg-sage hover:text-white transition"
+              class="min-h-[48px] inline-flex items-center px-5 py-3 rounded-full bg-mint text-ink font-bold text-sm hover:bg-sage hover:text-white transition"
             >
               Or WhatsApp
             </a>
@@ -292,6 +319,7 @@ export class ContactComponent {
 
   private readonly fb = inject(FormBuilder);
   protected readonly contact = CONTACT_INFO;
+  protected readonly socialLinks = SOCIAL_LINKS;
   protected readonly submitState = signal<SubmitState>('idle');
   protected readonly submittedOnce = signal(false);
 
@@ -332,7 +360,6 @@ export class ContactComponent {
 
     const { name, email, subject, message, botField } = this.form.getRawValue();
     if (botField) {
-      // Honeypot tripped — silently treat as success
       this.submitState.set('success');
       return;
     }
